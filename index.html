@@ -330,6 +330,9 @@
   .-mt-3 {
     margin-top: calc(var(--spacing) * -3);
   }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
   .mt-1 {
     margin-top: var(--spacing);
   }
@@ -497,6 +500,10 @@
   .size-72 {
     width: calc(var(--spacing) * 72);
     height: calc(var(--spacing) * 72);
+  }
+  .size-\[18px\] {
+    width: 18px;
+    height: 18px;
   }
   .size-\[72px\] {
     width: 72px;
@@ -1118,6 +1125,9 @@
   }
   .\!ps-12 {
     padding-inline-start: calc(var(--spacing) * 12) !important;
+  }
+  .pe-10 {
+    padding-inline-end: calc(var(--spacing) * 10);
   }
   .\!pt-0 {
     padding-top: 0px !important;
@@ -1750,6 +1760,7 @@
     box-shadow: 0 0 0 11px #1b202b,0 0 0 13px #39404f,0 30px 80px #000;
   }
   .frame {
+    grid-template-rows: minmax(0,1fr);
     display: grid;
     height: 100%;
     grid-template-columns: auto minmax(0,1fr) auto;
@@ -1771,8 +1782,8 @@
     padding: 18px 12px 120px;
     overflow-y: auto;
     scrollbar-width: none;
-    -webkit-mask: linear-gradient(#000 calc(100% - 190px),transparent calc(100% - 96px));
-    mask: linear-gradient(#000 calc(100% - 190px),transparent calc(100% - 96px));
+    -webkit-mask: linear-gradient(#000 calc(100% - 236px),transparent calc(100% - 160px));
+    mask: linear-gradient(#000 calc(100% - 236px),transparent calc(100% - 160px));
     background: var(--s1);
     @supports (color: color-mix(in lab, red, red)) {
       background: color-mix(in oklab,var(--s1) 72%,transparent);
@@ -3580,6 +3591,253 @@
     padding-block: 2px;
     margin-block: -2px;
   }
+  .gb {
+    position: absolute;
+    z-index: 16;
+    inset-inline-start: 12px;
+    width: 220px;
+    bottom: 114px;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--s2);
+    @supports (color: color-mix(in lab, red, red)) {
+      background: color-mix(in oklab,var(--s2) 90%,transparent);
+    }
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--ac);
+    @supports (color: color-mix(in lab, red, red)) {
+      border: 1px solid color-mix(in srgb,var(--ac) 45%,transparent);
+    }
+    box-shadow: 0 12px 34px #0005;
+    font-size: 14px;
+    font-weight: 700;
+    overflow: hidden;
+  }
+  .gb[hidden],.app:has(#tour>*) .gb,.app.npo .gb {
+    display: none;
+  }
+  .gb .go {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 100%;
+    padding-inline: 14px 4px;
+    color: var(--ink);
+  }
+  .gb .go svg {
+    color: var(--act);
+  }
+  .gb .gx {
+    width: 36px;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--mut);
+  }
+  .gb .gx:hover {
+    color: var(--ink);
+  }
+  .gb .go:hover {
+    background: var(--ov);
+    @supports (color: color-mix(in lab, red, red)) {
+      background: color-mix(in srgb,var(--ov) 7%,transparent);
+    }
+  }
+  .gb.fresh {
+    animation: gbp 2.4s 2 .8s;
+  }
+  @keyframes gbp {
+    50% {
+      box-shadow: 0 0 0 9px color-mix(in srgb,var(--ac) 22%,transparent);
+    }
+  }
+  .adm:not(.playing) .gb {
+    bottom: 20px;
+  }
+  .gstep {
+    display: flex;
+    gap: 14px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .gstep:first-child {
+    border: 0;
+  }
+  .gstep .mark {
+    flex: none;
+  }
+  .gstep .mark.ok {
+    background: #1f9d62;
+    color: #fff;
+  }
+  .gstep .btn[aria-pressed=true] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  #hud {
+    position: absolute;
+    z-index: 70;
+    left: 50%;
+    top: 44%;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 18px;
+    background: #0b0e14e0;
+    color: #fff;
+    font-weight: 700;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(.92);
+    transition: opacity .2s,transform .3s var(--ease-spring);
+    max-width: 80%;
+  }
+  #hud.on {
+    opacity: 1;
+    transform: none;
+  }
+  .peq {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: end;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 9px 8px;
+    background: linear-gradient(#06080c26,#06080cc4);
+  }
+  .playing .peq {
+    display: flex;
+  }
+  .peq i {
+    flex: 1;
+    max-width: 5px;
+    height: 58%;
+    border-radius: 3px;
+    background: #fff;
+    transform-origin: bottom;
+    animation: eq .8s ease-in-out infinite alternate;
+  }
+  .peq i:nth-child(2) {
+    animation-duration: .6s;
+    animation-delay: -.3s;
+  }
+  .peq i:nth-child(3) {
+    animation-duration: 1s;
+    animation-delay: -.6s;
+  }
+  .peq i:nth-child(4) {
+    animation-duration: .7s;
+    animation-delay: -.15s;
+  }
+  .peq i:nth-child(5) {
+    animation-duration: .9s;
+    animation-delay: -.45s;
+  }
+  #screen .fb {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 18px;
+    text-align: center;
+    color: #fff;
+    background: #080b12b8;
+    backdrop-filter: blur(7px);
+  }
+  #screen .fb p {
+    font-size: 14px;
+    max-width: 38ch;
+    opacity: .86;
+  }
+  #screen .fb .btn {
+    background: #fff;
+    color: #0b0e14;
+    margin-top: 6px;
+  }
+  #screen.pip .fb {
+    padding: 10px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  #screen.pip .fb p {
+    display: none;
+  }
+  #screen .x {
+    z-index: 2;
+  }
+  #screen:has(.fb) .cr {
+    display: none;
+  }
+  .spin {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid #fff4;
+    border-top-color: #fff;
+    animation: sp .9s linear infinite;
+  }
+  @keyframes sp {
+    to {
+      rotate: 1turn;
+    }
+  }
+  @container app (max-width:1020px) {
+    .gb {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+    }
+    .gb .go {
+      justify-content: center;
+      padding: 0;
+    }
+    .gb .go span,.gb .gx {
+      display: none;
+    }
+  }
+  @media (max-height:480px) {
+    .gb {
+      bottom: 78px;
+    }
+  }
+  @container app (max-width:720px) {
+    .gb {
+      display: none;
+    }
+  }
+  @media (min-width:900px) {
+    .stage:not(.phone,.tablet) .gstep {
+      padding-block: 11px;
+    }
+    .stage:not(.phone,.tablet) .gstep>div {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      column-gap: 18px;
+      align-items: center;
+    }
+    .stage:not(.phone,.tablet) .gstep>div>div {
+      grid-column: 2;
+      grid-row: 1/3;
+      margin: 0;
+      flex-wrap: nowrap;
+    }
+  }
+  .rail {
+    scroll-padding-bottom: 190px;
+  }
+  .app .rail {
+    padding-bottom: 180px;
+  }
   [data-theme=light] {
     color-scheme: light;
     --bg: #fff;
@@ -3643,6 +3901,14 @@
       inset-inline-end: auto;
     }
   }
+  @container main (max-width:860px) {
+    .row {
+      grid-template-columns: 34px minmax(0,1fr) 104px 56px 124px;
+    }
+    .row .alb {
+      display: none;
+    }
+  }
   @container app (max-width:1240px) {
     .drawer {
       position: absolute;
@@ -3672,10 +3938,10 @@
       display: none;
     }
     .tiles {
-      grid-template-columns: repeat(2,minmax(0,1fr));
+      grid-template-columns: repeat(3,minmax(0,1fr));
     }
     .tile {
-      aspect-ratio: 1.75;
+      aspect-ratio: 1.5;
     }
     .tile img {
       width: 52%;
@@ -3697,6 +3963,12 @@
     }
   }
   @container app (max-width:720px) {
+    .tiles {
+      grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .tile {
+      aspect-ratio: 1.75;
+    }
     .tnav {
       margin-top: 18px;
       flex-wrap: nowrap;
@@ -4241,6 +4513,7 @@
 <div id="layer"><div id="screen"></div></div>
 <div id="player"></div><nav class="tabs" id="tabs" aria-label="Main, mobile"></nav>
 <button class="fab" data-do="brand" aria-label="Brand customizer" id="fab"></button>
+<div id="gb" class="gb" hidden></div><div id="hud" aria-hidden="true"></div>
 <div id="over"></div><div id="tour"></div><div id="pop"></div><div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 </div></div>
 
@@ -4248,7 +4521,7 @@
 {
 'use strict';
 /* Lucide icons, ISC licence */
-const ICONS = {"glasses":"<circle cx=\"6\" cy=\"15\" r=\"4\" /> <circle cx=\"18\" cy=\"15\" r=\"4\" /> <path d=\"M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /> <path d=\"M2.5 13 5 7c.7-1.3 1.4-2 3-2\" /> <path d=\"M21.5 13 19 7c-.7-1.3-1.5-2-3-2\" />","focus":"<circle cx=\"12\" cy=\"12\" r=\"3\" /> <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />","layout-dashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />","list-music":"<path d=\"M16 5H3\" /> <path d=\"M11 12H3\" /> <path d=\"M11 19H3\" /> <path d=\"M21 16V5\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" />","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />","download":"<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />","gem":"<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" /> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" /> <path d=\"M2 9h20\" />","receipt":"<path d=\"M12 17V7\" /> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" /> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />","tickets":"<path d=\"m3.173 8.18 11-5a2 2 0 0 1 2.647.993L18.56 8\" /> <path d=\"M6 10V8\" /> <path d=\"M6 14v1\" /> <path d=\"M6 19v2\" /> <rect x=\"2\" y=\"8\" width=\"20\" height=\"13\" rx=\"2\" />","life-buoy":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m4.93 4.93 4.24 4.24\" /> <path d=\"m14.83 9.17 4.24-4.24\" /> <path d=\"m14.83 14.83 4.24 4.24\" /> <path d=\"m9.17 14.83-4.24 4.24\" /> <circle cx=\"12\" cy=\"12\" r=\"4\" />","monitor-smartphone":"<path d=\"M10 14v4\" /> <path d=\"M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7\" /> <path d=\"M7 18h4\" /> <rect x=\"15\" y=\"9\" width=\"7\" height=\"12\" rx=\"2\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />","laptop":"<path d=\"M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z\" /> <path d=\"M20.054 15.987H3.946\" />","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />","radio":"<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />","command":"<path d=\"M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3\" />","triangle":"<path d=\"M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\" />","square":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />","album":"<path d=\"M11 3v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834a.25.25 0 0 0 .406-.195V3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />","list":"<path d=\"M3 5h.01\" /> <path d=\"M3 12h.01\" /> <path d=\"M3 19h.01\" /> <path d=\"M8 5h13\" /> <path d=\"M8 12h13\" /> <path d=\"M8 19h13\" />","cat":"<path d=\"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5\" /> <path d=\"M8 14v.5\" /> <path d=\"M16 14v.5\" /> <path d=\"M11.25 16.25h1.5L12 17z\" />","volume-x":"<path d=\"M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z\" /> <path d=\"m16.5 14.5 5-5\" /> <path d=\"m16.5 9.5 5 5\" />","volume-1":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" />","volume-2":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" /> <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" />","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /> <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","x":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />","music":"<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" /> <circle cx=\"6\" cy=\"19\" r=\"3\" />","package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <path d=\"m7.5 4.27 9 5.15\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" /> <path d=\"m16 9-5.5 5.5L8 12\" />","list-plus":"<path d=\"M16 5H3\" /> <path d=\"M11 12H3\" /> <path d=\"M16 19H3\" /> <path d=\"M18 9v6\" /> <path d=\"M21 12h-6\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />","link":"<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"m9 15 6-6\" />","mic-vocal":"<path d=\"m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12\" /> <path d=\"M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5\" /> <circle cx=\"16\" cy=\"7\" r=\"5\" />","list-end":"<path d=\"M16 5H3\" /> <path d=\"M16 12H3\" /> <path d=\"M9 19H3\" /> <path d=\"m16 16-3 3 3 3\" /> <path d=\"M21 5v12a2 2 0 0 1-2 2h-6\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","plus":"<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />","user-plus":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />","search-x":"<path d=\"m13.5 8.5-5 5\" /> <path d=\"m8.5 8.5 5 5\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />","search":"<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />","shopping-bag":"<path d=\"M16 10a4 4 0 0 1-8 0\" /> <path d=\"M3.103 6.034h17.794\" /> <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />","trash-2":"<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","disc-3":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M6 12c0-1.7.7-3.2 1.8-4.2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M18 12c0 1.7-.7 3.2-1.8 4.2\" />","home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","contact":"<path d=\"M16 2v2\" /> <path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\" /> <path d=\"M8 2v2\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />","log-out":"<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","send":"<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />","newspaper":"<path d=\"M15 18h-5\" /> <path d=\"M18 14h-8\" /> <path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2\" /> <rect width=\"8\" height=\"4\" x=\"10\" y=\"6\" rx=\"1\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />","ticket":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /> <path d=\"M13 5v2\" /> <path d=\"M13 17v2\" /> <path d=\"M13 11v2\" />","corner-up-right":"<path d=\"m15 14 5-5-5-5\" /> <path d=\"M4 20v-7a4 4 0 0 1 4-4h12\" />","scroll":"<path d=\"M19 17V5a2 2 0 0 0-2-2H4\" /> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" />","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","sliders-horizontal":"<path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" />","trending-up":"<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />","library":"<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />","external-link":"<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","tablet":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" /> <line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\" />","phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />","compass":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />","palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","shuffle":"<path d=\"m18 14 4 4-4 4\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" /> <path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" /> <path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" />","skip-back":"<path d=\"M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z\" /> <path d=\"M3 20V4\" />","skip-forward":"<path d=\"M21 4v16\" /> <path d=\"M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z\" />","picture-in-picture-2":"<path d=\"M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4\" /> <rect width=\"10\" height=\"7\" x=\"12\" y=\"13\" rx=\"2\" />","music-2":"<path d=\"m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18\" /> <circle cx=\"9\" cy=\"18\" r=\"4\" />","grip-vertical":"<circle cx=\"9\" cy=\"12\" r=\"1\" /> <circle cx=\"9\" cy=\"5\" r=\"1\" /> <circle cx=\"9\" cy=\"19\" r=\"1\" /> <circle cx=\"15\" cy=\"12\" r=\"1\" /> <circle cx=\"15\" cy=\"5\" r=\"1\" /> <circle cx=\"15\" cy=\"19\" r=\"1\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","repeat-1":"<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" /> <path d=\"M11 10h1v4\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","user-check":"<path d=\"m16 11 2 2 4-4\" /> <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />","credit-card":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /> <path d=\"M6 14h2\" />","bitcoin":"<path d=\"M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727\" />","nfc":"<path d=\"M6 8.32a7.43 7.43 0 0 1 0 7.36\" /> <path d=\"M9.46 6.21a11.76 11.76 0 0 1 0 11.58\" /> <path d=\"M12.91 4.1a15.91 15.91 0 0 1 .01 15.8\" /> <path d=\"M16.37 2a20.16 20.16 0 0 1 0 20\" />","pipette":"<path d=\"m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12\" /> <path d=\"m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z\" /> <path d=\"m2 22 .414-.414\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />","dock":"<path d=\"M2 8h20\" /> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> <path d=\"M6 16h12\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />","list-start":"<path d=\"M3 5h6\" /> <path d=\"M3 12h13\" /> <path d=\"M3 19h13\" /> <path d=\"m16 8-3-3 3-3\" /> <path d=\"M21 19V7a2 2 0 0 0-2-2h-6\" />","file-music":"<path d=\"M11.65 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v10.35\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 20v-7l3 1.474\" /> <circle cx=\"6\" cy=\"20\" r=\"2\" />","audio-lines":"<path d=\"M2 10v3\" /> <path d=\"M6 6v11\" /> <path d=\"M10 3v18\" /> <path d=\"M14 8v7\" /> <path d=\"M18 5v13\" /> <path d=\"M22 10v3\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","hard-drive-download":"<path d=\"M10 18h.01\" /> <path d=\"M12 2v8\" /> <path d=\"m15 7-3 3-3-3\" /> <path d=\"M6 18h.01\" /> <rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\" />","move":"<path d=\"M12 2v20\" /> <path d=\"m15 19-3 3-3-3\" /> <path d=\"m19 9 3 3-3 3\" /> <path d=\"M2 12h20\" /> <path d=\"m5 9-3 3 3 3\" /> <path d=\"m9 5 3-3 3 3\" />","circle":"<circle cx=\"12\" cy=\"12\" r=\"10\" />","text":"<path d=\"M21 5H3\" /> <path d=\"M15 12H3\" /> <path d=\"M17 19H3\" />","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />","tags":"<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\" /> <path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\" /> <circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" />","user-cog":"<path d=\"M10 15H6a4 4 0 0 0-4 4v2\" /> <path d=\"m14.305 16.53.923-.382\" /> <path d=\"m15.228 13.852-.923-.383\" /> <path d=\"m16.852 12.228-.383-.923\" /> <path d=\"m16.852 17.772-.383.924\" /> <path d=\"m19.148 12.228.383-.923\" /> <path d=\"m19.53 18.696-.382-.924\" /> <path d=\"m20.772 13.852.924-.383\" /> <path d=\"m20.772 16.148.924.383\" /> <circle cx=\"18\" cy=\"15\" r=\"3\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />","folder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />","languages":"<path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","unplug":"<path d=\"m19 5 3-3\" /> <path d=\"m2 22 3-3\" /> <path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\" /> <path d=\"M7.5 13.5 10 11\" /> <path d=\"M10.5 16.5 13 14\" /> <path d=\"m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z\" />"};
+const ICONS = {"glasses":"<circle cx=\"6\" cy=\"15\" r=\"4\" /> <circle cx=\"18\" cy=\"15\" r=\"4\" /> <path d=\"M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /> <path d=\"M2.5 13 5 7c.7-1.3 1.4-2 3-2\" /> <path d=\"M21.5 13 19 7c-.7-1.3-1.5-2-3-2\" />","focus":"<circle cx=\"12\" cy=\"12\" r=\"3\" /> <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />","layout-dashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />","list-music":"<path d=\"M16 5H3\" /> <path d=\"M11 12H3\" /> <path d=\"M11 19H3\" /> <path d=\"M21 16V5\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" />","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />","download":"<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />","gem":"<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" /> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" /> <path d=\"M2 9h20\" />","receipt":"<path d=\"M12 17V7\" /> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" /> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />","tickets":"<path d=\"m3.173 8.18 11-5a2 2 0 0 1 2.647.993L18.56 8\" /> <path d=\"M6 10V8\" /> <path d=\"M6 14v1\" /> <path d=\"M6 19v2\" /> <rect x=\"2\" y=\"8\" width=\"20\" height=\"13\" rx=\"2\" />","life-buoy":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m4.93 4.93 4.24 4.24\" /> <path d=\"m14.83 9.17 4.24-4.24\" /> <path d=\"m14.83 14.83 4.24 4.24\" /> <path d=\"m9.17 14.83-4.24 4.24\" /> <circle cx=\"12\" cy=\"12\" r=\"4\" />","monitor-smartphone":"<path d=\"M10 14v4\" /> <path d=\"M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7\" /> <path d=\"M7 18h4\" /> <rect x=\"15\" y=\"9\" width=\"7\" height=\"12\" rx=\"2\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />","laptop":"<path d=\"M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z\" /> <path d=\"M20.054 15.987H3.946\" />","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />","command":"<path d=\"M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3\" />","radio":"<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\" /> <path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\" /> <path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\" /> <path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />","triangle":"<path d=\"M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\" />","square":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />","album":"<path d=\"M11 3v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834a.25.25 0 0 0 .406-.195V3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />","list":"<path d=\"M3 5h.01\" /> <path d=\"M3 12h.01\" /> <path d=\"M3 19h.01\" /> <path d=\"M8 5h13\" /> <path d=\"M8 12h13\" /> <path d=\"M8 19h13\" />","cat":"<path d=\"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5\" /> <path d=\"M8 14v.5\" /> <path d=\"M16 14v.5\" /> <path d=\"M11.25 16.25h1.5L12 17z\" />","volume-x":"<path d=\"M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z\" /> <path d=\"m16.5 14.5 5-5\" /> <path d=\"m16.5 9.5 5 5\" />","volume-1":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" />","volume-2":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" /> <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" />","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /> <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","rotate-cw":"<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" />","x":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />","music":"<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" /> <circle cx=\"6\" cy=\"19\" r=\"3\" />","package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <path d=\"m7.5 4.27 9 5.15\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" /> <path d=\"m16 9-5.5 5.5L8 12\" />","list-plus":"<path d=\"M16 5H3\" /> <path d=\"M11 12H3\" /> <path d=\"M16 19H3\" /> <path d=\"M18 9v6\" /> <path d=\"M21 12h-6\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />","link":"<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"m9 15 6-6\" />","mic-vocal":"<path d=\"m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12\" /> <path d=\"M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5\" /> <circle cx=\"16\" cy=\"7\" r=\"5\" />","list-end":"<path d=\"M16 5H3\" /> <path d=\"M16 12H3\" /> <path d=\"M9 19H3\" /> <path d=\"m16 16-3 3 3 3\" /> <path d=\"M21 5v12a2 2 0 0 1-2 2h-6\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","plus":"<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />","user-plus":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />","search-x":"<path d=\"m13.5 8.5-5 5\" /> <path d=\"m8.5 8.5 5 5\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />","search":"<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />","shopping-bag":"<path d=\"M16 10a4 4 0 0 1-8 0\" /> <path d=\"M3.103 6.034h17.794\" /> <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />","trash-2":"<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","disc-3":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M6 12c0-1.7.7-3.2 1.8-4.2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M18 12c0 1.7-.7 3.2-1.8 4.2\" />","home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","contact":"<path d=\"M16 2v2\" /> <path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\" /> <path d=\"M8 2v2\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />","log-out":"<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","send":"<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />","newspaper":"<path d=\"M15 18h-5\" /> <path d=\"M18 14h-8\" /> <path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2\" /> <rect width=\"8\" height=\"4\" x=\"10\" y=\"6\" rx=\"1\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />","ticket":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /> <path d=\"M13 5v2\" /> <path d=\"M13 17v2\" /> <path d=\"M13 11v2\" />","corner-up-right":"<path d=\"m15 14 5-5-5-5\" /> <path d=\"M4 20v-7a4 4 0 0 1 4-4h12\" />","scroll":"<path d=\"M19 17V5a2 2 0 0 0-2-2H4\" /> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" />","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","sliders-horizontal":"<path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" />","trending-up":"<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />","library":"<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />","external-link":"<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","tablet":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" /> <line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\" />","phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />","clipboard-check":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"m9 14 2 2 4-4\" />","palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","shuffle":"<path d=\"m18 14 4 4-4 4\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" /> <path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" /> <path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" />","skip-back":"<path d=\"M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z\" /> <path d=\"M3 20V4\" />","skip-forward":"<path d=\"M21 4v16\" /> <path d=\"M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z\" />","picture-in-picture-2":"<path d=\"M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4\" /> <rect width=\"10\" height=\"7\" x=\"12\" y=\"13\" rx=\"2\" />","music-2":"<path d=\"m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18\" /> <circle cx=\"9\" cy=\"18\" r=\"4\" />","grip-vertical":"<circle cx=\"9\" cy=\"12\" r=\"1\" /> <circle cx=\"9\" cy=\"5\" r=\"1\" /> <circle cx=\"9\" cy=\"19\" r=\"1\" /> <circle cx=\"15\" cy=\"12\" r=\"1\" /> <circle cx=\"15\" cy=\"5\" r=\"1\" /> <circle cx=\"15\" cy=\"19\" r=\"1\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","repeat-1":"<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" /> <path d=\"M11 10h1v4\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","user-check":"<path d=\"m16 11 2 2 4-4\" /> <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />","credit-card":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /> <path d=\"M6 14h2\" />","bitcoin":"<path d=\"M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727\" />","nfc":"<path d=\"M6 8.32a7.43 7.43 0 0 1 0 7.36\" /> <path d=\"M9.46 6.21a11.76 11.76 0 0 1 0 11.58\" /> <path d=\"M12.91 4.1a15.91 15.91 0 0 1 .01 15.8\" /> <path d=\"M16.37 2a20.16 20.16 0 0 1 0 20\" />","pipette":"<path d=\"m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12\" /> <path d=\"m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z\" /> <path d=\"m2 22 .414-.414\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />","dock":"<path d=\"M2 8h20\" /> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> <path d=\"M6 16h12\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />","list-start":"<path d=\"M3 5h6\" /> <path d=\"M3 12h13\" /> <path d=\"M3 19h13\" /> <path d=\"m16 8-3-3 3-3\" /> <path d=\"M21 19V7a2 2 0 0 0-2-2h-6\" />","file-music":"<path d=\"M11.65 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v10.35\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 20v-7l3 1.474\" /> <circle cx=\"6\" cy=\"20\" r=\"2\" />","audio-lines":"<path d=\"M2 10v3\" /> <path d=\"M6 6v11\" /> <path d=\"M10 3v18\" /> <path d=\"M14 8v7\" /> <path d=\"M18 5v13\" /> <path d=\"M22 10v3\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","hard-drive-download":"<path d=\"M10 18h.01\" /> <path d=\"M12 2v8\" /> <path d=\"m15 7-3 3-3-3\" /> <path d=\"M6 18h.01\" /> <rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\" />","fast-forward":"<path d=\"M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z\" /> <path d=\"M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z\" />","rewind":"<path d=\"M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z\" /> <path d=\"M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z\" />","move":"<path d=\"M12 2v20\" /> <path d=\"m15 19-3 3-3-3\" /> <path d=\"m19 9 3 3-3 3\" /> <path d=\"M2 12h20\" /> <path d=\"m5 9-3 3 3 3\" /> <path d=\"m9 5 3-3 3 3\" />","circle":"<circle cx=\"12\" cy=\"12\" r=\"10\" />","text":"<path d=\"M21 5H3\" /> <path d=\"M15 12H3\" /> <path d=\"M17 19H3\" />","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />","tags":"<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\" /> <path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\" /> <circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" />","user-cog":"<path d=\"M10 15H6a4 4 0 0 0-4 4v2\" /> <path d=\"m14.305 16.53.923-.382\" /> <path d=\"m15.228 13.852-.923-.383\" /> <path d=\"m16.852 12.228-.383-.923\" /> <path d=\"m16.852 17.772-.383.924\" /> <path d=\"m19.148 12.228.383-.923\" /> <path d=\"m19.53 18.696-.382-.924\" /> <path d=\"m20.772 13.852.924-.383\" /> <path d=\"m20.772 16.148.924.383\" /> <circle cx=\"18\" cy=\"15\" r=\"3\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />","folder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />","languages":"<path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","unplug":"<path d=\"m19 5 3-3\" /> <path d=\"m2 22 3-3\" /> <path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\" /> <path d=\"M7.5 13.5 10 11\" /> <path d=\"M10.5 16.5 13 14\" /> <path d=\"m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z\" />","compass":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />","keyboard":"<path d=\"M10 8h.01\" /> <path d=\"M12 12h.01\" /> <path d=\"M14 8h.01\" /> <path d=\"M16 12h.01\" /> <path d=\"M18 8h.01\" /> <path d=\"M6 8h.01\" /> <path d=\"M7 16h10\" /> <path d=\"M8 12h.01\" /> <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />"};
 /* ---------- Artwork: every cover is drawn in code, so nothing here is licensed or borrowed ---------- */
 const rnd = s => () => (s = (s * 16807 + 11) % 2147483647) / 2147483647;
 // palette order: field, far, main, light, dark
@@ -4432,6 +4705,7 @@ S.dev ||= [{ id:1, k:'laptop', n:'Chrome, Windows 11', w:['This device','همی�
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const fa = () => S.lang === 'fa', _ = (e, f) => fa() ? f : e, t = a => Array.isArray(a) ? a[fa() ? 1 : 0] : a;
 const num = n => n.toLocaleString(fa() ? 'fa-IR' : 'en-US'), big = n => new Intl.NumberFormat(fa() ? 'fa-IR' : 'en-US', { notation:'compact', maximumFractionDigits:1 }).format(n);
+const pct = n => num(n) + (fa() ? '٪' : '%');
 const usd = n => fa() ? num(n) + ' دلار' : '$' + n.toFixed(2);
 const day = d => new Date(d + 'T12:00').toLocaleDateString(fa() ? 'fa-IR-u-ca-persian' : 'en-US', { year:'numeric', month:'short', day:'numeric' });
 const dg = s => fa() ? String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
@@ -4448,28 +4722,29 @@ const cur = () => TRACKS[P.q[P.n]];
 
 /* Engine 1: YouTube, mounted only after a click, driven by postMessage so no YouTube script is ever added to the page */
 const YTE = {
-  f:null, ok:false, misses:0,
-  usable() { let up = ''; try { up = [...(location.ancestorOrigins || [])].join(); } catch {} return S.source !== 'own' && !YTE.dead && location.protocol.startsWith('http') && true; },
+  f:null, ok:false, misses:0, fell:false,
+  usable() { return YTE.can() && !YTE.dead && navigator.onLine !== false; },
+  can() { let up = ''; try { up = [...(location.ancestorOrigins || [])].join(); } catch {} return S.source !== 'own' && location.protocol.startsWith('http') && true; },
   start(T, at) {
     YTE.stop(); YTE.ok = false;
     const f = YTE.f = document.createElement('iframe');
     f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = T.yt[1];
     f.src = `https://www.youtube-nocookie.com/embed/${T.yt[0]}?controls=0&disablekb=1&enablejsapi=1&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&showinfo=0&autoplay=1&start=${Math.floor(at)}&origin=${encodeURIComponent(location.origin)}`;
-    f.onload = () => { YTE.hi = setInterval(() => YTE.ok ? clearInterval(YTE.hi) : YTE.post({ event:'listening' }), 250); };
+    f.onload = () => { YTE.hi = setInterval(() => YTE.ok ? clearInterval(YTE.hi) : YTE.post({ event:'listening' }), 250); clearTimeout(YTE.ld); YTE.ld = setTimeout(() => YTE.ok || YTE.fail(1), 9000); };
     $('#screen').append(f); $('#screen').classList.add('yt');
-    YTE.wd = setTimeout(() => { if (YTE.ok) return; toast(_('Connecting to YouTube', 'در حال اتصال به یوتیوب'), 'radio', 4000); YTE.wd = setTimeout(() => YTE.ok || YTE.fail(), 16000); }, 4000);
+    YTE.wd = setTimeout(() => { if (YTE.ok) return; $('#screen').insertAdjacentHTML('beforeend', `<div class="fb"><i class="spin"></i><b>${_('Connecting to YouTube', 'در حال اتصال به یوتیوب')}</b><button class="btn sm" data-do="ytskip">${_('Play demo audio now', 'پخش صدای نمونه')}</button></div>`); YTE.wd = setTimeout(() => YTE.ok || YTE.fail(1), 16000); }, 3000);
   },
   post(o) { try { YTE.f?.contentWindow.postMessage(JSON.stringify({ ...o, id:1, channel:'widget' }), 'https://www.youtube-nocookie.com'); } catch {} },
   cmd(func, ...args) { YTE.post({ event:'command', func, args }); },
-  fail() { YTE.stop(); YTE.dead = ++YTE.misses > 1; if (cur()) { P.eng = SYN; SYN.start(cur(), P.pos); if (!P.on) SYN.pause(); drawScreen(); toast(_('YouTube could not be reached, so the built-in demo audio is playing.', 'یوتیوب در دسترس نبود؛ صدای نمونه داخلی پخش می‌شود.'), 'radio'); } },
-  stop() { clearTimeout(YTE.wd); clearInterval(YTE.hi); YTE.f?.remove(); YTE.f = null; $('#screen').classList.remove('yt'); },
+  fail(down) { YTE.stop(); YTE.dead = !!down || ++YTE.misses > 1; YTE.fell = true; if (cur()) { P.eng = SYN; SYN.start(cur(), P.pos); if (!P.on) SYN.pause(); drawScreen(); toast(_('YouTube is not available here, so demo playback is on.', 'در صورت محدودیت یوتیوب، پخش آزمایشی فعال است.'), 'radio'); } },
+  stop() { clearTimeout(YTE.wd); clearTimeout(YTE.ld); clearInterval(YTE.hi); YTE.f?.remove(); YTE.f = null; $('#screen').classList.remove('yt'); },
   play() { YTE.cmd('playVideo'); }, pause() { YTE.cmd('pauseVideo'); }, seek(s) { YTE.cmd('seekTo', s, true); }, vol(v) { YTE.cmd('setVolume', Math.round(v * 100)); }, pos() { return P.pos + (P.on && YTE.ok ? Math.min(1.5, (performance.now() - YTE.at) / 1000) : 0); }
 };
 addEventListener('message', e => {
   if (e.origin !== 'https://www.youtube-nocookie.com' || !YTE.f || e.source !== YTE.f.contentWindow) return;
   let d; try { d = JSON.parse(e.data); } catch { return; }
   if (d.event === 'onError') return YTE.fail();
-  const i = d.info; if (!YTE.ok) { YTE.ok = true; YTE.misses = 0; YTE.vol(S.vol); }
+  const i = d.info; if (!YTE.ok) { YTE.ok = true; $('#screen .fb')?.remove(); YTE.misses = 0; YTE.vol(S.vol); }
   if (i && typeof i === 'object') { if (i.duration) P.len = i.duration; if (i.currentTime != null) { P.pos = i.currentTime; YTE.at = performance.now(); }
     if (i.playerState === 0) step(1, true); else if ((i.playerState === 1) !== P.on && [1, 2].includes(i.playerState)) { P.on = i.playerState === 1; paintPlay(); } }
 });
@@ -4517,7 +4792,7 @@ function playCtx(ctx, i) {
 function mix() { const c = P.q.splice(P.n, 1); for (let i = P.q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [P.q[i], P.q[j]] = [P.q[j], P.q[i]]; } P.q.unshift(...c); P.n = 0; }
 function load(auto) {
   const T = cur(); if (!T) return; P.eng?.stop(); P.pos = 0; P.len = T.len; P.on = auto; P.started = auto;
-  if (auto) { S.played = [T.i, ...S.played.filter(x => x !== T.i)].slice(0, 30); S.extra[T.i] = (S.extra[T.i] || 0) + 1; save(); P.eng = YTE.usable() ? YTE : SYN; P.eng.start(T, 0); }
+  if (auto) { S.played = [T.i, ...S.played.filter(x => x !== T.i)].slice(0, 30); S.extra[T.i] = (S.extra[T.i] || 0) + 1; save(); P.eng = YTE.usable() ? YTE : SYN; YTE.fell = P.eng === SYN && YTE.can(); P.eng.start(T, 0); }
   $('#app').style.setProperty('--dye', dyeOf(ALBUMS[T.al].art)); drawScreen(); paintAll(); media(T);
 }
 function toggle() { if (!cur()) return playCtx('charts'); if (!P.started) return load(true); if (P.on) { P.eng.pause(); P.on = false; } else { P.on = true; P.eng.play(); } paintPlay(); }
@@ -4541,8 +4816,8 @@ const lineT = (L, i) => 10 + i * (P.len - 24) / (L.length * 2), lineAt = (L, p) 
 
 /* The video surface: sits on the track page when visible, floats as picture-in-picture otherwise */
 function drawScreen() {
-  const T = cur(), s = $('#screen'); $$('img,canvas,.cr,.x', s).forEach(e => e.remove()); if (!T) return;
-  s.insertAdjacentHTML('beforeend', (P.eng === YTE ? '' : `<img src="${cover(ALBUMS[T.al].art)}" alt=""><canvas></canvas><div class="cr"><span>${_('Demo audio, generated in the browser', 'صدای نمونه، ساخته‌شده در مرورگر')}</span></div>`) + `<button class="ib x" data-do="pip" aria-label="${_('Close mini player', 'بستن پخش‌کننده شناور')}">${ic('x')}</button>`);
+  const T = cur(), s = $('#screen'); $$('img,canvas,.cr,.x,.fb', s).forEach(e => e.remove()); if (!T) return;
+  s.insertAdjacentHTML('beforeend', (P.eng === YTE ? '' : `<img src="${cover(ALBUMS[T.al].art)}" alt=""><canvas></canvas>${YTE.fell ? `<div class="fb"><b>${_('Demo playback is on', 'پخش آزمایشی فعال است')}</b><p>${_('YouTube is not available on this network. Every control works with the sample audio.', 'یوتیوب در این شبکه در دسترس نیست. همه دکمه‌ها با صدای نمونه کار می‌کنند.')}</p><button class="btn sm" data-do="ytretry">${ic('rotate-cw', 'size-4')}${_('Try YouTube again', 'تلاش دوباره با یوتیوب')}</button></div>` : ''}<div class="cr"><span>${_('Demo audio, generated in the browser', 'صدای نمونه، ساخته‌شده در مرورگر')}</span></div>`) + `<button class="ib x" data-do="pip" aria-label="${_('Close mini player', 'بستن پخش‌کننده شناور')}">${ic('x')}</button>`);
 }
 function place() {
   const s = $('#screen'), T = cur(), l = $('#layer'), np = !$('#np').hidden; l.classList.toggle('top0', np);
@@ -4715,7 +4990,7 @@ function render(keep) {
   if (k === 'category') { const c = parseCat(arg), want = 'category' + (c.canon ? '-' + c.canon : ''); if (want !== h) { history.replaceState(null, '', '#' + want); toast(`<bdi>301: /category/${esc(arg)}</bdi><br>→ <bdi>/${esc(pathOf(want))}</bdi>`, 'corner-up-right'); return render(); } }
   const v = $('#view'), sc = $('#scroll'), y = sc.scrollTop, same = h === lastRoute; $('#app').classList.toggle('still', same || !!keep);
   v.innerHTML = V[k](arg) + (k === 'admin' ? '' : foot()); const d = $('[data-dye]', v); $('.dye').style.background = `linear-gradient(color-mix(in oklab,${d ? d.dataset.dye : '#33436b'} var(${d ? '--dm' : '--dn'}),var(--bg)),var(--bg))`;
-  sc.scrollTop = same || keep === 'scroll' ? y : 0; lastRoute = h; document.title = $('h1', v) ? $('h1', v).textContent.trim() + ' · ' + S.brand : S.brand; $('#app').classList.toggle('adm', k === 'admin'); shell(); paintAll(); topbar(); dress();
+  sc.scrollTop = same || keep === 'scroll' ? y : 0; lastRoute = h;  $('#app').classList.toggle('adm', k === 'admin'); shell(); paintAll(); topbar(); dress(); setTitle();
 }
 function shell() {
   const [k, , h] = route(), cur_ = (...x) => x.includes(k) || x.includes(h) ? 'aria-current="page"' : '', L = (h, i, n, ...m) => `<a href="#${h}" ${cur_(h, ...m)} title="${n}">${ic(i)}<span>${n}</span></a>`, app = $('#app');
@@ -4725,14 +5000,14 @@ function shell() {
   $('#tabs').innerHTML = [['home', 'house', _('Home', 'خانه')], ['search', 'search', _('Search', 'جست‌وجو')], ['category', 'sliders-horizontal', _('Explore', 'کاوش')], ['my-playlists', 'library', _('Library', 'کتابخانه')], ['dashboard', 'user', _('Account', 'حساب')]].map(([h, i, n]) => `<a href="#${h}" ${cur_(h)}>${ic(i)}${n}</a>`).join('');
   $('#top').innerHTML = `<button class="ib hide-sm bg-ov/10" data-do="back" aria-label="${_('Back', 'قبلی')}">${ic('chevron-left', 'size-5 flipx')}</button><a class="mark mtop" href="#home" aria-label="${esc(S.brand)}">${LOGO}</a><button class="flex items-center gap-3 flex-1 min-w-0 max-w-[430px] h-11 px-4 rounded-full bg-ov/10 border border-ov/10 text-ink/75 font-medium hover:bg-ov/10 transition text-start" data-do="palette">${ic('search', 'size-4')}<span class="truncate flex-1">${_('Search', 'جست‌وجو')}</span><kbd class="hide-md text-[13px] font-sans rounded-md bg-ov/10 px-1.5">Ctrl K</kbd></button><span class="flex-1 hide-sm"></span><button class="ib bg-ov/10" data-do="lang" aria-label="${_('Switch to Persian', 'تغییر به انگلیسی')}"><span class="font-bold text-[14px]">${fa() ? 'EN' : 'فا'}</span></button><a class="ib bg-ov/10" href="#cart" aria-label="${_('Cart', 'سبد خرید')}">${ic('shopping-bag')}${S.cart ? '<i class="absolute top-1.5 end-1.5 size-2.5 rounded-full bg-ac"></i>' : ''}</a>${S.role === 'guest' ? `<button class="btn inkb !min-h-10" data-do="auth">${_('Sign in', 'ورود')}</button>` : `<a href="#dashboard" class="flex items-center gap-2 font-bold shrink-0">${S.role === 'pro' ? `<span class="pill ac hide-sm">${ic('gem', 'size-4')}Pro VIP</span>` : ''}<span class="grid place-items-center size-10 rounded-full bg-ac text-acink font-extrabold">${esc(S.user.name[0] || '?')}</span></a>`}`;
   const seg = (k, o) => `<div class="seg big" role="group">${o.map(([v, i, n]) => `<button data-do="${k}:${v}" aria-pressed="${S[k] === v}" title="${n}">${i ? ic(i, 'size-4') : n}</button>`).join('')}</div>`;
-  $('#demo').dir = app.dir; $('#demo').innerHTML = `<div class="addr">${ic('lock', 'size-3.5')}<b><span class="text-mut">${host()}</span>/${esc(pathOf(h))}</b><span class="flex-1"></span><button class="ib !size-7" data-do="share:${h}" aria-label="Copy address">${ic('copy', 'size-3.5')}</button></div><span class="big text-mut">${_('View as', 'نمایش به‌عنوان')}</span>${seg('role', [['guest', '', _('Guest', 'مهمان')], ['free', '', _('Free', 'رایگان')], ['pro', '', _('Pro', 'ویژه')]])}${seg('device', [['desktop', 'monitor', 'Desktop'], ['tablet', 'tablet', 'Tablet'], ['phone', 'smartphone', 'Phone']])}<button class="btn sm pri !min-h-8" data-do="tour:0">${ic('compass', 'size-4')}${_('Tour', 'تور راهنما')}</button><a class="btn sm big !min-h-8" href="#screens">${_('All screens', 'همه صفحه‌ها')}</a>`;
+  $('#demo').dir = app.dir; $('#demo').innerHTML = `<div class="addr">${ic('lock', 'size-3.5')}<b><span class="text-mut">${host()}</span>/${esc(pathOf(h))}</b><span class="flex-1"></span><button class="ib !size-7" data-do="share:${h}" aria-label="Copy address">${ic('copy', 'size-3.5')}</button></div><span class="big text-mut">${_('View as', 'نمایش به‌عنوان')}</span>${seg('role', [['guest', '', _('Guest', 'مهمان')], ['free', '', _('Free', 'رایگان')], ['pro', '', _('Pro', 'ویژه')]])}${seg('device', [['desktop', 'monitor', 'Desktop'], ['tablet', 'tablet', 'Tablet'], ['phone', 'smartphone', 'Phone']])}<button class="btn sm pri !min-h-8" data-do="guide">${ic('clipboard-check', 'size-4')}${_('Test guide', 'راهنمای تست')}</button><a class="btn sm big !min-h-8" href="#screens">${_('All screens', 'همه صفحه‌ها')}</a>`;
   $('#fab').innerHTML = ic('palette'); player();
 }
 const topbar = () => { const s = $('#scroll'), y = s.scrollTop; $('#top').classList.toggle('solid', y > 24); $('.dye').style.opacity = Math.max(0, 1 - y / 460); $('#read').style.width = route()[0] === 'post' ? Math.min(100, y / Math.max(1, s.scrollHeight - s.clientHeight - 420) * 100) + '%' : 0; };
 function player() {
   const T = cur(), b = $('#player'); if (!T) { b.innerHTML = ''; return; }
   const key = T.i + S.lang; if (b.dataset.k === key) return; b.dataset.k = key; lyLine = -2;
-  b.innerHTML = `<div class="player"><div class="flex items-center gap-3 min-w-0"><button class="art" data-do="now" aria-label="${_('Open now playing', 'باز کردن صفحه پخش')}">${im(al(T).art, 'w-full h-full')}</button><div class="min-w-0"><a class="nm" href="#track-${T.id}"><bdi>${T.name}</bdi></a><span class="by"><a href="#artist-${ar(T).id}"><bdi>${ar(T).name}</bdi></a></span><span class="hide-md text-[13px] text-mut tabular-nums"><span data-plays="${T.i}"></span> ${_('plays', 'پخش')}</span></div><span class="hide-sm flex">${like(T.i)}<button class="ib hide-md" data-do="add:${T.i}" aria-label="${_('Add to playlist', 'افزودن به پلی‌لیست')}">${ic('list-plus')}</button></span></div>
+  b.innerHTML = `<div class="player"><div class="flex items-center gap-3 min-w-0"><button class="art" data-do="now" aria-label="${_('Open now playing', 'باز کردن صفحه پخش')}">${im(al(T).art, 'w-full h-full')}<span class="peq"><i></i><i></i><i></i><i></i><i></i></span></button><div class="min-w-0"><a class="nm" href="#track-${T.id}"><bdi>${T.name}</bdi></a><span class="by"><a href="#artist-${ar(T).id}"><bdi>${ar(T).name}</bdi></a></span><span class="hide-md text-[13px] text-mut tabular-nums"><span data-plays="${T.i}"></span> ${_('plays', 'پخش')}</span></div><span class="hide-sm flex">${like(T.i)}<button class="ib hide-md" data-do="add:${T.i}" aria-label="${_('Add to playlist', 'افزودن به پلی‌لیست')}">${ic('list-plus')}</button></span></div>
 <div class="mid min-w-0" dir="ltr"><div class="flex items-center justify-center gap-1"><button class="ib xtra" data-do="shuffle" data-sh aria-label="${_('Shuffle', 'پخش تصادفی')}">${ic('shuffle', 'size-4')}</button><button class="ib xtra" data-do="prev" aria-label="${_('Previous', 'قبلی')}">${ic('skip-back', 'size-5 fill-current')}</button><button class="pb sm mx-1" data-do="toggle" data-main aria-label="${_('Play or pause', 'پخش یا توقف')}"></button><button class="ib" data-do="next" aria-label="${_('Next', 'بعدی')}">${ic('skip-forward', 'size-5 fill-current')}</button><button class="ib xtra" data-do="repeat" data-rp aria-label="${_('Repeat', 'تکرار')}"></button></div><div class="sk flex items-center gap-3 -mt-0.5"><span class="tm text-end" data-pos></span>${waveUI(T)}<button class="tm" data-do="rem" data-len aria-label="${_('Switch between total and remaining time', 'نمایش زمان کل یا باقی‌مانده')}"></button></div></div>
 <div class="end flex items-center justify-end" dir="ltr"><button class="ib" data-do="drawer:lyrics" data-dw="lyrics" aria-label="${_('Lyrics', 'متن ترانه')}">${ic('mic-vocal')}</button><button class="ib" data-do="drawer:queue" data-dw="queue" aria-label="${_('Queue', 'صف پخش')}">${ic('list-music')}</button><button class="ib" data-do="pip" data-pip aria-label="${_('Picture in picture', 'پخش شناور')}">${ic('picture-in-picture-2')}</button><button class="ib" data-do="dl:${T.i}" aria-label="${_('Download', 'دانلود')}">${ic('download')}</button><button class="ib hide-md" data-do="sleep" aria-label="${_('Sleep timer', 'تایمر خواب')}">${ic('moon')}</button><div class="vol"><button class="ib" data-do="mute" data-mute aria-label="${_('Mute', 'بی‌صدا')}"></button><input type="range" id="vol" min="0" max="1" step="0.01" data-vol aria-label="${_('Volume', 'بلندی صدا')}"></div></div><i class="mbar hidden absolute inset-x-4 bottom-0 h-0.5 bg-ov/20 overflow-hidden rounded-full" dir="ltr"><i class="block h-full bg-ac" data-p style="width:var(--p,0%)"></i></i></div>`;
   setVol(S.vol); if (!$('#np').hidden) nowView(); drawer();
@@ -4750,7 +5025,7 @@ function nowView(open) {
   $('#np').style.setProperty('--dye', dyeOf(al(T).art)); paintPlay(); tick();
 }
 function paintPlay() {
-  const T = cur(); $('#app').classList.toggle('paused', !P.on); $('#app').classList.toggle('playing', P.on);
+  const T = cur(); $('#app').classList.toggle('paused', !P.on); $('#app').classList.toggle('playing', P.on); setTitle();
   $$('[data-main]').forEach(b => b.innerHTML = ic(P.on ? 'pause' : 'play')); $$('[data-pb]').forEach(b => { const slot = b.closest('[data-slot]'), on = P.started && (b.dataset.pb === P.ctx || b.dataset.pb === 'q:') && (!slot || +slot.dataset.slot === T.i); b.classList.toggle('on', on); b.innerHTML = ic(on && P.on ? 'pause' : 'play', b.classList.contains('lg') ? 'size-7' : 'size-5'); });
   $$('[data-hb]').forEach(b => { const on = P.on && T?.i === 0; b.innerHTML = ic(on ? 'pause' : 'play', 'size-5 fill-current') + `<span>${on ? _('Pause', 'توقف') : _('Play now', 'پخش')}</span>`; });
   $$('[data-sh]').forEach(b => b.setAttribute('aria-pressed', S.shuffle)); $$('[data-rp]').forEach(b => { b.setAttribute('aria-pressed', !!S.repeat); b.innerHTML = ic(S.repeat === 2 ? 'repeat-1' : 'repeat', 'size-4'); }); $$('[data-pip]').forEach(b => b.setAttribute('aria-pressed', P.pip));
@@ -4767,7 +5042,7 @@ function modal(html, wide) { closePop(); if (!$('#over').innerHTML) back = docum
 const close = () => { clearTimeout(payT); $('#over').innerHTML = ''; back?.focus?.(); back = null; }, closePop = () => $('#pop').innerHTML = '';
 function menu(btn, html) { const a = $('#app').getBoundingClientRect(), r = btn.getBoundingClientRect(); $('#pop').innerHTML = `<div class="menu">${html}</div>`; const m = $('.menu'), w = m.offsetWidth, h = m.offsetHeight; m.style.left = Math.max(10, Math.min(a.width - w - 10, (fa() ? (r.right - w - 10 > a.left ? r.right - w : r.left) : r.left + w + 10 < a.right ? r.left : r.right - w) - a.left)) + 'px'; m.style.top = Math.max(10, r.bottom - a.top + h + 8 > a.height ? r.top - a.top - h - 8 : r.bottom - a.top + 8) + 'px'; }
 function toast(html, icon = 'check', ms = 3600) { const e = document.createElement('div'); e.className = 'toast'; e.innerHTML = `${ic(icon)}<div class="flex-1 min-w-0">${html}</div>`; $('#toasts').append(e); while ($('#toasts').children.length > 4) $('#toasts').firstChild.remove(); if (ms) setTimeout(() => e.remove(), ms); return e; }
-function progress(label, done, ms = 2400) { const e = toast(`<div class="flex justify-between gap-3"><bdi class="truncate">${label}</bdi><span data-pc class="tabular-nums">${num(0)}%</span></div><div class="bar"><i></i></div>`, 'download', 0), t0 = Date.now(), iv = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / ms), q = 1 - (1 - p) ** 1.7; $('.bar i', e).style.width = q * 100 + '%'; $('[data-pc]', e).textContent = num(Math.round(q * 100)) + '%'; if (p === 1) { clearInterval(iv); $('svg', e).outerHTML = ic('check'); done(); setTimeout(() => e.remove(), 1800); } }, 90); }
+function progress(label, done, ms = 2400) { const e = toast(`<div class="flex justify-between gap-3"><bdi class="truncate">${label}</bdi><span data-pc class="tabular-nums">${pct(0)}</span></div><div class="bar"><i></i></div>`, 'download', 0), t0 = Date.now(), iv = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / ms), q = 1 - (1 - p) ** 1.7; $('.bar i', e).style.width = q * 100 + '%'; $('[data-pc]', e).textContent = pct(Math.round(q * 100)); if (p === 1) { clearInterval(iv); $('svg', e).outerHTML = ic('check'); done(); setTimeout(() => e.remove(), 1800); } }, 90); }
 let otp = 0, pending = null;
 const authBody = () => otp ? `<h2 class="text-3xl">${_('Check your email', 'ایمیلتان را ببینید')}</h2><p class="text-mut mt-2">${_('Enter the 6-digit code. In this prototype any 6 digits work.', 'کد ۶ رقمی را وارد کنید. در این نمونه هر ۶ رقمی قبول است.')}</p><form data-form="otp" class="grid gap-4 mt-6"><label class="f"><span class="sr-only">${_('Code', 'کد')}</span><input id="otp-code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required class="text-center !text-3xl !font-extrabold tracking-[.4em]" placeholder="000000"></label><button class="btn pri">${_('Sign in', 'ورود')}</button><button type="button" class="lnk justify-self-center py-2" data-do="otpback">${_('Use another email', 'ایمیل دیگر')}</button></form>`
   : `<h2 class="text-3xl">${_('Sign in or join', 'ورود یا ثبت‌نام')}</h2><p class="text-mut mt-2">${_('Free. Adds MP3 downloads, likes and playlists.', 'رایگان؛ با دانلود MP3، علاقه‌مندی و پلی‌لیست.')}</p><button class="btn inkb w-full mt-6 !min-h-12" data-do="google"><svg viewBox="0 0 24 24" class="size-5" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2-1.900 3.200-4.700 3.200-8.200z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.600l-3.600-2.800c-1 .7-2.300 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.100v2.900A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.800 14.200a6.600 6.600 0 0 1 0-4.300V7H2.100a11 11 0 0 0 0 10z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3 .600 4.200 1.600l3.100-3.100A11 11 0 0 0 2.100 7l3.700 2.900C6.700 7.300 9.100 5.400 12 5.400z"/></svg>${_('Continue with Google', 'ادامه با گوگل')}</button><div class="flex items-center gap-3 my-5 text-mut text-sm"><i class="flex-1 h-px bg-ov/15"></i>${_('or', 'یا')}<i class="flex-1 h-px bg-ov/15"></i></div><form data-form="email" class="grid gap-4"><label class="f">${_('Email', 'ایمیل')}<input id="lmail" type="email" required placeholder="you@example.com" dir="ltr"></label><button class="btn pri">${_('Send me a code', 'ارسال کد')}</button></form><a class="lnk inline-block mt-5 text-sm" href="#recover" data-do="closego">${_('Lost access to your email?', 'به ایمیلتان دسترسی ندارید؟')}</a>`;
@@ -4775,7 +5050,7 @@ const auth = next => { pending = next || null; otp = 0; modal(authBody()); };
 const need = fn => S.role === 'guest' ? auth(fn) : fn();
 function signin(name, email) { S.role = 'free'; if (name) S.user.name = name; if (email) S.user.email = email; otp = 0; save(); close(); if (route()[0] === 'login') location.hash = 'dashboard'; render('scroll'); toast(_('Signed in. Welcome back.', 'وارد شدید. خوش آمدید.'), 'user-check'); const n = pending; pending = null; n?.(); }
 const upsell = () => modal(`<div class="mark !size-14 !rounded-2xl">${ic('gem', 'size-7')}</div><h2 class="mt-5">${_('WAV files come with Pro', 'فایل WAV مخصوص اشتراک ویژه است')}</h2><p class="text-mut mt-2">${_('You also get bundles of up to 100 tracks. MP3 at 320 kbps stays free.', 'بسته‌های ۱۰۰تایی هم اضافه می‌شود. MP3 با کیفیت ۳۲۰ همچنان رایگان است.')}</p><div class="grid gap-2 mt-6">${PLANS.map(p => `<button class="flex items-center justify-between rounded-2xl border border-ov/15 px-5 min-h-14 font-bold hover:bg-ov/10 transition" data-do="cart:${p.id}"><span>${t(p.n)}</span><span>${usd(p.p)}</span></button>`).join('')}</div>`);
-function get(i, f) { const T = TRACKS[i]; toast(_('Download started', 'دانلود شروع شد'), 'download', 1800); progress(`${T.name}.${f.toLowerCase()}`, () => { S.logs.unshift({ i, f, d:today() }); save(); if (route()[0] === 'my-downloads') render('scroll'); }); }
+function get(i, f) { const T = TRACKS[i]; progress(`${T.name}.${f.toLowerCase()}`, () => { S.logs.unshift({ i, f, d:today() }); save(); toast(f.toLowerCase() === 'mp3' ? _('MP3 320 kbps downloaded (simulated)', 'فایل MP3 با کیفیت 320kbps دانلود شد (شبیه‌سازی)') : _('WAV original downloaded (simulated)', 'فایل اصلی WAV دانلود شد (شبیه‌سازی)'), 'download'); if (route()[0] === 'my-downloads') render('scroll'); }); }
 let payTab = 'card', coin = 'USDT', payT = 0;
 const RATE = { BTC:95000, ETH:3400, USDT:1 };
 function checkout() { const p = PLANS.find(x => x.id === S.cart), total = +(p.p * (S.coupon ? .9 : 1)).toFixed(2); modal(`<h2>${_('Pay ', 'پرداخت ')}${usd(total)}</h2><p class="text-mut mt-1">${_('Pro, ', 'اشتراک ویژه، ')}${t(p.n)}</p><div class="seg w-full mt-5 grid grid-cols-2"><button class="justify-center !min-h-11" data-do="ptab:card" aria-pressed="${payTab === 'card'}">${ic('credit-card', 'size-4')}Stripe</button><button class="justify-center !min-h-11" data-do="ptab:crypto" aria-pressed="${payTab === 'crypto'}">${ic('bitcoin', 'size-4')}NOWPayments</button></div>
@@ -4845,6 +5120,8 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-do]'
 document.addEventListener('submit', e => { e.preventDefault(); FORM[e.target.dataset.form]?.(e.target); });
 document.addEventListener('input', e => { const x = e.target; if (x.id === 'aq') { aq = x.value; const p = x.selectionStart; render('scroll'); const n = $('#aq'); n.focus(); try { n.setSelectionRange(p, p); } catch {} } else if (x.id === 'q') { query = x.value; $('#res').innerHTML = results(); paintAll(); } else if (x.id === 'bq') { bquery = x.value; $('#bres').innerHTML = blogResults(); } else if (x.id === 'palq') { pi = 0; palList(x.value); } else if (x.id === 'bname') { S.brand = x.value || 'Avang'; save(); shell(); } else if (x.id === 'bcolor') { DO.accent(x.value); } else if (x.dataset.vol != null) setVol(+x.value); else if (x.dataset.seek != null) { x.dataset.hold = 1; x.previousElementSibling.firstElementChild.style.setProperty('--p', x.value / P.len * 100 + '%'); } else if (x.id === 'lname' || 0) x.setCustomValidity(''); });
 document.addEventListener('change', e => { const x = e.target; if (x.id === 'sort') { sort = x.value; render('scroll'); } else if (x.dataset.seek != null) { delete x.dataset.hold; seek(+x.value); } else if (x.dataset.tseek) { const i = +x.dataset.tseek; if (cur()?.i !== i || !P.started) playCtx('track:' + i, i); seek(+x.value / +x.max * P.len); } else if (x.id === 'tfile') { const f = x.files[0], s = $('#fprev'); if (!f) return; s.textContent = `${f.name}, ${(f.size / 1024).toFixed(0)} KB`; s.classList.remove('text-mut'); if (f.type.startsWith('image/')) { const r = new FileReader(); r.onload = () => { const g = new Image(); g.src = r.result; g.className = 'size-14 rounded-lg object-cover'; g.alt = ''; s.parentNode.querySelector('img')?.remove(); s.before(g); }; r.readAsDataURL(f); } } });
+let byKey = false; /* Space plays or pauses, unless someone reached a button with Tab */
+document.addEventListener('pointerdown', () => byKey = false, true); document.addEventListener('keydown', e => { if (e.key === 'Tab') byKey = true; }, true);
 document.addEventListener('keydown', e => {
   const typing = e.target.matches?.('input:not([type=range]),textarea,select'), open = $('#over').innerHTML;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); return palette(); }
@@ -4852,7 +5129,8 @@ document.addEventListener('keydown', e => {
   if (open && e.key === 'Tab' && !$('#over .dock')) { const f = $$('#over :is(a,button,input,select,textarea,summary)').filter(x => x.offsetWidth && !x.disabled), a = f[0], z = f.at(-1); if (!a) return; if (!document.activeElement.closest('#over')) { e.preventDefault(); return a.focus(); } if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   if (e.target.id === 'palq') { const a = $$('#pal a'); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pi = Math.max(0, Math.min(a.length - 1, pi + (e.key === 'ArrowDown' ? 1 : -1))); a.forEach((x, i) => x.classList.toggle('bg-ov/10', i === pi)); } if (e.key === 'Enter') a[pi]?.click(); return; }
   if (typing || open || e.ctrlKey || e.metaKey || e.altKey) return; const btn = e.target.closest?.('button,a,summary'), rng = e.target.type === 'range';
-  const m = { ' ':() => btn ? null : toggle(), ArrowRight:() => rng ? null : e.shiftKey ? step(1) : seek((P.started ? P.eng.pos() : 0) + 5), ArrowLeft:() => rng ? null : e.shiftKey ? step(-1) : seek((P.started ? P.eng.pos() : 0) - 5), m:DO.mute, l:() => cur() && DO.drawer('lyrics'), q:() => cur() && DO.drawer('queue'), f:DO.now, p:DO.pip, '?':keysBox }[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (m) { if (e.key === ' ' && !btn) e.preventDefault(); m(); } });
+  const now = () => P.started ? P.eng.pos() : P.pos, jump = d => { if (!cur()) return; seek(now() + d); hud(d > 0 ? 'fast-forward' : 'rewind', d > 0 ? _('5 seconds forward', '۵ ثانیه جلو') : _('5 seconds back', '۵ ثانیه عقب')); }, hop = d => { step(d); hud(d > 0 ? 'skip-forward' : 'skip-back', `<bdi>${cur().name}</bdi>`); }, held = btn && byKey;
+  const m = { ' ':() => { if (held) return; toggle(); hud(P.on ? 'play' : 'pause', P.on ? _('Playing', 'پخش') : _('Paused', 'توقف')); }, ArrowRight:() => rng ? null : e.shiftKey ? hop(1) : jump(5), ArrowLeft:() => rng ? null : e.shiftKey ? hop(-1) : jump(-5), m() { DO.mute(); hud(S.vol ? 'volume-2' : 'volume-x', S.vol ? _('Sound on', 'صدا روشن') : _('Muted', 'بی‌صدا')); }, l:() => cur() && DO.drawer('lyrics'), q:() => cur() && DO.drawer('queue'), f:DO.now, p:DO.pip, '?':keysBox }[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (m) { if (e.key === ' ' && !held) { e.preventDefault(); btn?.blur(); } m(); } });
 let drag = null;
 document.addEventListener('dragstart', e => { const q = e.target.closest?.('[data-q]'); if (q) { drag = +q.dataset.q; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drag); } });
 document.addEventListener('dragover', e => { const q = e.target.closest?.('[data-q]'); $$('.over').forEach(x => x.classList.remove('over')); if (q && drag != null) { e.preventDefault(); q.classList.add('over'); } });
@@ -5027,11 +5305,61 @@ const permBox = () => `<section class="mt-12"><h2 class="text-2xl">${_('What eac
 const sectBox = () => `<section class="mt-12"><div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-2xl">${_('Sections and sub-sections', 'دسته‌ها و زیردسته‌ها')}</h2><button class="btn sm" data-do="addcat">${ic('plus', 'size-4')}${_('Add section', 'افزودن دسته')}</button></div><div class="grid @3xl:grid-cols-2 gap-3 mt-4">${Object.entries(BCATS).map(([k, c]) => `<div class="panel"><div class="flex items-start justify-between gap-3"><h3 class="text-lg">${t(c.n)}</h3><button class="btn sm" data-do="editcat:${k}">${_('Edit', 'ویرایش')}</button></div><code class="text-mut text-sm block mt-1" dir="ltr">/blog/category/${k}</code><div class="flex flex-wrap gap-2 mt-4">${c.sub.map(s => `<span class="chip">${t(s)}</span>`).join('')}<button class="chip" data-do="addsub:${k}">${ic('plus', 'size-4')}${_('Add', 'افزودن')}</button></div></div>`).join('')}</div></section>`;
 const desk = id => { const k = S.tickets.find(x => x.id === +id); if (!k) return ''; const who = k.to || S.user.name; return `<div class="grid @4xl:grid-cols-[1fr_280px] gap-5 items-start"><div><h2 class="text-2xl">${esc(t(k.s))}</h2><div class="grid gap-4 mt-6">${k.m.map(m => `<div class="max-w-[86%] rounded-3xl p-5 ${m.me ? 'justify-self-start bg-s2 rounded-es-md' : 'justify-self-end bg-ac text-acink rounded-ee-md'}"><p class="text-sm font-semibold opacity-80"><bdi>${m.me ? esc(who) : esc(m.by)}</bdi>${_(', ', '، ')}${day(m.d)}</p><p class="mt-1.5 text-[16px] font-medium whitespace-pre-wrap">${esc(t(m.t))}</p></div>`).join('')}</div><form data-form="agent" data-id="${k.id}" class="panel grid gap-3 mt-6"><label class="f">${_('Reply as support', 'پاسخ به‌عنوان پشتیبان')}<textarea id="areply" required></textarea></label><button class="btn pri justify-self-start">${ic('send', 'size-4')}${_('Send reply', 'ارسال پاسخ')}</button></form></div><aside class="panel grid gap-5"><div><p class="text-mut text-sm">${_('From', 'کاربر')}</p><p class="font-bold"><bdi>${esc(who)}</bdi></p></div><div class="flex gap-2">${stPill(k.st)}${prPill(k.pr)}</div><div><p class="text-mut text-sm mb-2">${_('Set status', 'تغییر وضعیت')}</p><div class="grid gap-2">${[['open', _('Open', 'باز')], ['progress', _('In progress', 'در حال بررسی')], ['resolved', _('Closed', 'بسته')]].map(([s, n]) => `<button class="chip justify-center" aria-pressed="${k.st === s}" data-do="tstate:${k.id}|${s}">${n}</button>`).join('')}</div></div></aside></div>`; };
 
+/* ---------- Test guide for the reviewer, page titles, key feedback, image safety net ---------- */
+const GUIDE = () => [
+  ['play', _('Player and YouTube', 'پخش‌کننده و یوتیوب'), _('Nothing loads from YouTube until you press play. Then change page: the bar and the music stay.', 'تا دکمه پخش زده نشود چیزی از یوتیوب بارگذاری نمی‌شود. بعد صفحه را عوض کنید؛ نوار پخش و موسیقی می‌مانند.'), [['gplay', _('Play a track', 'پخش یک آهنگ')]]],
+  ['sliders-horizontal', _('Categories and filters', 'دسته‌بندی و فیلتر'), _('Genre, mood, characteristics and format, each with its own clean address.', 'ژانر، حال‌وهوا، ویژگی و فرمت، هر ترکیب با آدرس تمیز خودش.'), [['ggo:1|category-synthwave-energetic-instrumental', _('Open a filtered page', 'دیدن یک فیلتر آماده')]]],
+  ['users', _('Access levels', 'سطح‌های دسترسی'), _('Switch level, then compare the download button.', 'سطح را عوض کنید و دکمه دانلود را مقایسه کنید.'), [['grole:guest', _('Guest', 'مهمان')], ['grole:free', _('Free', 'رایگان')], ['grole:pro', _('Pro', 'ویژه')]]],
+  ['life-buoy', _('Tickets and admin panel', 'تیکت و پنل مدیریت'), _('The same ticket from both sides: what the user sees and what support sees.', 'یک تیکت از دو طرف: چیزی که کاربر می‌بیند و چیزی که پشتیبان می‌بیند.'), [['ggo:3|ticket-2041', _('User side', 'سمت کاربر')], ['ggo:3|admin-tickets', _('Support desk', 'میز پشتیبانی')], ['ggo:3|admin-overview', _('Admin panel', 'پنل مدیریت')]]],
+  ['hard-drive-download', _('One-button backup', 'بکاپ با یک دکمه'), _('Downloads a real file with the sample database, no technical knowledge needed.', 'یک فایل واقعی از دیتابیس نمونه دانلود می‌شود، بدون نیاز به دانش فنی.'), [['gbackup', _('Create a backup', 'ساخت بکاپ')]]]
+];
+const seen = n => { S.gv = [...new Set([...(Array.isArray(S.gv) ? S.gv : []), n])].filter(x => x >= 0 && x < 5); save(); };
+function guide() {
+  if (tourN >= 0) DO.tourend(); if (!$('#np').hidden) nowView(false);
+  if (!Array.isArray(S.gv)) { S.gv = []; save(); } badge(); const g = GUIDE();
+  modal(`<div id="guide"><h2 class="text-2xl pe-10">${_('Test guide', 'راهنمای تست دمو')}</h2><p class="text-mut mt-1">${_(`Five things worth trying. ${S.gv.length} of 5 done.`, `پنج بخش مهم پروژه. ${num(S.gv.length)} از ۵ دیده شد.`)}</p><ol class="grid mt-4">${g.map(([i, h, p, b], n) => { const ok = S.gv.includes(n); return `<li class="gstep"><span class="mark ${ok ? 'ok' : ''}">${ic(ok ? 'check' : i, 'size-5')}</span><div class="min-w-0 flex-1"><h3 class="font-bold">${h}</h3><p class="text-mut text-sm mt-0.5">${p}</p><div class="flex flex-wrap gap-2 mt-3">${b.map(([d, l]) => `<button class="btn sm" data-do="${d}" ${d.startsWith('grole') ? `aria-pressed="${S.role === d.slice(6)}"` : ''}>${l}</button>`).join('')}</div></div></li>`; }).join('')}</ol><div class="flex flex-wrap gap-2 mt-5"><button class="btn pri" data-do="tour:0">${ic('compass')}${_(`Full tour, ${TOUR().length} stops`, `تور کامل در ${num(TOUR().length)} قدم`)}</button><button class="btn" data-do="keys">${ic('keyboard')}${_('Shortcuts', 'میان‌برها')}</button></div></div>`, 1);
+}
+function badge() {
+  const b = $('#gb'); b.hidden = !!S.gx; b.classList.toggle('fresh', !Array.isArray(S.gv));
+  b.innerHTML = `<button data-do="guide" class="go" aria-label="${_('Test guide', 'راهنمای تست دمو')}">${ic('clipboard-check', 'size-[18px]')}<span>${_('Test guide', 'راهنمای تست دمو')}</span></button><button data-do="guidex" class="gx" aria-label="${_('Hide this button', 'پنهان کردن این دکمه')}">${ic('x', 'size-4')}</button>`;
+}
+const visit = (n, h) => { seen(n); if (S.role === 'guest' && h.startsWith('ticket')) { S.role = 'pro'; save(); } close(); if (route()[2] !== h) location.hash = h; };
+Object.assign(DO, {
+  guide, keys: () => keysBox(), guidex() { S.gx = 1; save(); badge(); toast(_('Hidden. It is still in the bar at the top.', 'پنهان شد. از نوار بالای صفحه همیشه در دسترس است.'), 'clipboard-check'); },
+  ggo(a) { const [n, h] = a.split('|'); visit(+n, h); }, grole(r) { DO.role(r); seen(2); guide(); $(`#guide [data-do="grole:${r}"]`)?.focus({ preventScroll:true }); },
+  gplay() { const T = TRACKS.find(x => x.id === 'warm-static') || TRACKS[0]; visit(0, 'track-' + T.id); if (!(P.on && cur()?.i === T.i)) playCtx('track:' + T.i, T.i); },
+  gbackup() { visit(4, 'admin-backup'); DO.backup(); },
+  backup() {
+    const n = `demo-backup-${today()}.json`;
+    progress(n, () => {
+      const data = { note:'Sample data from an interactive prototype', created:today(), artists:ARTISTS, albums:ALBUMS, tracks:TRACKS, playlists:LISTS, articles:POSTS, payments:S.orders, tickets:S.tickets };
+      const u = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' })), a = document.createElement('a'); a.href = u; a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+      toast(_('Backup received. It holds the sample data.', 'بکاپ با موفقیت دریافت شد (داده‌های نمونه).'), 'hard-drive-download');
+    }, 2600);
+  },
+  ytretry() { if (!cur()) return; P.eng?.stop(); YTE.dead = YTE.fell = false; YTE.misses = 0; P.on = P.started = true; P.eng = YTE; YTE.start(cur(), Math.floor(P.pos)); drawScreen(); paintAll(); },
+  ytskip() { YTE.fail(); }
+});
+
+/* the tab title follows the page, and shows when something is playing */
+function setTitle() {
+  const [k, a] = route(), T = k === 'track' && TRACKS.find(x => x.id === a), A = k === 'album' && ALBUMS.find(x => x.id === a), h = $('#view h1')?.textContent.trim();
+  const name = T ? `${T.name} - ${ar(T).name}` : A ? `${A.name} - ${ARTISTS[A.a].name}` : k === 'home' ? '' : h, site = _(S.brand, `پلتفرم ${S.brand}`);
+  document.title = (P.on ? '▶ ' : '') + (name ? `${name} | ${site}` : `${S.brand} | ${_('Music by how it feels', 'موسیقی با حس دلخواه')}`);
+}
+
+/* a short sign on screen for every keyboard action */
+let hudT; function hud(i, text) { const e = $('#hud'); e.innerHTML = ic(i, 'size-6') + `<span>${text}</span>`; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); clearTimeout(hudT); hudT = setTimeout(() => e.classList.remove('on'), 900); }
+
+/* a picture that fails to load becomes a soft gradient, never a broken icon */
+const BLANK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#39415a"/><stop offset="1" stop-color="#161b28"/></linearGradient></defs><path fill="url(#g)" d="M0 0h80v80H0z"/><path fill="#fff" fill-opacity=".45" d="M34 26v23.300a7 7 0 1 0 4 6.200V34h10v-8z"/></svg>');
+document.addEventListener('error', e => { const x = e.target; if (x.tagName === 'IMG' && x.src !== BLANK) x.src = BLANK; }, true);
+
 
 /* boot */
 P.q = [...LISTS[0].t]; P.ctx = 'list:neon-hours'; P.n = 0; P.len = cur().len; P.pos = 0;
 render(); requestAnimationFrame(loop);
-if (!S.seen) { S.seen = 1; save(); setTimeout(() => { const e = toast(`${_(`New here? See the whole brief in ${TOUR().length} stops.`, `اولین بار است؟ کل نیازها را در ${num(TOUR().length)} قدم ببینید.`)} <button class="underline font-bold" data-do="tour:0">${_('Start the tour', 'شروع تور')}</button>`, 'compass', 9000); }, 1600); }
+S.seen = 1; save(); badge();
 
 document.addEventListener('pointermove', e => { const w = e.target.closest?.('.wavebox'); $$('.wavebox .ht').forEach(x => x.parentNode !== w && x.remove()); if (!w || e.pointerType === 'touch') return; let b = $('.ht', w); if (!b) { b = document.createElement('span'); b.className = 'ht'; w.append(b); } const r = w.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), i = $('input', w); b.textContent = tm(f * +i.max); b.style.left = f * 100 + '%'; });
 
