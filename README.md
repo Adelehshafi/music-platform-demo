@@ -1,53 +1,74 @@
-# Music platform, interactive prototype
+# Music Platform Demo
 
-A clickable front end for a music streaming and download platform. Every screen works in the browser: listening, filters, playlists, plans, support tickets, and an admin panel. English and Persian, dark and light, desktop to phone.
+A clickable music streaming product, from the listener's player to the admin panel.
 
-**[Open the live demo](https://adelehshafi.github.io/music-platform-demo/)** · **[نسخه فارسی](https://adelehshafi.github.io/music-platform-demo/?lang=fa)**
+**[Open the live demo](https://adelehshafi.github.io/music-platform-demo/)** · [Persian version](https://adelehshafi.github.io/music-platform-demo/?lang=fa)
 
-[![Home page with a player bar, sidebar and a featured track](docs/home.jpg)](https://adelehshafi.github.io/music-platform-demo/)
+> **Status:** Client-side interactive demo. No live backend or payments connected. Artists, numbers, and prices are samples. Sign-in, payments, and track downloads are simulated.
 
-## Try these first
+[![Home page with a player bar, sidebar, and featured track](docs/home.jpg)](https://adelehshafi.github.io/music-platform-demo/)
 
-Press **Test guide** in the top bar. It opens five shortcuts and a full tour.
+## The business problem
 
-| | |
-|---|---|
-| **Player** | Nothing loads from YouTube until play is pressed. The bar, queue, lyrics, and picture-in-picture stay with you between pages. If YouTube is blocked, a sample track generated in the browser takes over. |
-| **Filters** | Genre, mood, characteristics, and format combine into one clean address, always in the same order. |
-| **Access levels** | Switch between guest, free, and Pro, and watch the download options change. |
-| **Support** | One ticket seen from both sides, user and agent. |
-| **Admin panel** | Tracks, albums, playlists, articles, users, payments, and a one-button backup, made for a non-technical owner. |
+A music service has to keep playing while people browse, help them find something that fits, and make each plan's limits clear. The people who run it also need to manage tracks, users, and support without calling a developer.
+
+## Try it in 60 seconds
+
+1. Press **Test guide** to open five shortcuts and a full tour.
+2. Play a track, then change pages. The player keeps going.
+3. Combine genre, mood, and format filters, then copy the address.
+4. Switch between **Guest**, **Free**, and **Pro** and compare the download options.
+5. Open the admin panel and create a backup file.
+6. Switch to Persian with the **فا** button.
+
+## Architecture and edge cases
+
+| Problem or failure | How the demo handles it | Production pattern |
+| --- | --- | --- |
+| Changing pages stops the music | The player sits outside the page content | Persistent app shell with a shared playback state |
+| One filter set has many addresses | Filters always appear in the same order | Canonical URLs handled by the server |
+| YouTube is blocked | A sample track generated in the browser takes over | Licensed audio from your own storage or CDN |
+| A guest tries a paid download | Options follow the selected plan | Plan checks on the server and expiring download links |
+| A non-technical owner needs a backup | One button downloads the sample database | Scheduled, encrypted backups with restore tests |
+
+## Flow
+
+```text
+Filters --> One ordered address --> Track list --> Play
+                                                    |
+Access level (Guest / Free / Pro)                   v
+        |                               Persistent player + queue
+        v                                           |
+Download options                           source blocked?
+                                                    |
+                                                    v
+                                          Generated sample track
+```
+
+## Security, accessibility, and scope
+
+| In this browser demo | Added by a production backend |
+| --- | --- |
+| The catalog and users are sample data | API, database, and licensed media storage |
+| Access levels change with a switch | Sign-in and plan checks on the server |
+| Payments and downloads are simulated | Verified payments and signed download links |
+| Changes stay in this browser | Rate limits, secret storage, and monitoring |
+
+The demo has not had a formal accessibility or security audit.
 
 ## Screens
 
 | Track page | Admin panel |
-|---|---|
+| --- | --- |
 | ![Track page with a live equalizer](docs/track.jpg) | ![Admin overview with charts](docs/admin.jpg) |
-| **Filters with a shareable address** | **Persian home, right to left** |
-| ![Filter page with genre, mood, and characteristics](docs/filter.jpg) | ![Persian home page with the menu on the right](docs/home-fa.jpg) |
 
-![Three phone screens: home, a track, and plans](docs/mobile.jpg)
+## Local preview
 
-## How it is made
+1. Download the repository and open `index.html` in a browser. No build step is required.
+2. To host it, publish the repository with GitHub Pages.
 
-- One HTML file with no framework and no server. It runs on any static host.
-- Vanilla JavaScript, Tailwind CSS, Web Audio, and artwork drawn in code.
-- Real right-to-left layout, Persian digits and dates, and the Vazirmatn typeface.
-- Keyboard shortcuts, visible focus, and WCAG AA contrast.
-- The name, accent color, and theme change live from the brand panel.
+## Related demos and contact
 
-## What is simulated
+[AdMetrics AI Pro](https://adelehshafi.github.io/admetrics-ai-pro/) is another operations console. [Aurelia Atelier](https://adelehshafi.github.io/aurelia-atelier/?lang=en) is another bilingual product interface.
 
-This is a front-end prototype, not a running service. Artists, numbers, and prices are samples. Sign-in, payments, and track downloads are simulated, and changes stay in your own browser.
-
----
-
-<div dir="rtl">
-
-### پلتفرم موسیقی، نمونه تعاملی
-
-رابط کاربری قابل کلیک برای یک پلتفرم پخش و دانلود موسیقی: پخش‌کننده، فیلتر بر اساس ژانر و حال‌وهوا، پلی‌لیست، اشتراک، تیکت پشتیبانی و پنل مدیریت. فارسی و انگلیسی، تیره و روشن، از دسکتاپ تا موبایل.
-
-این پروژه نمونه فرانت‌اند است. پرداخت، ورود و دانلود آهنگ شبیه‌سازی شده‌اند و داده‌ها نمونه هستند.
-
-</div>
+To discuss a similar project, see [github.com/Adelehshafi](https://github.com/Adelehshafi).
