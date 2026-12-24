@@ -72,3 +72,7 @@ The demo has not had a formal accessibility or security audit.
 [AdMetrics AI Pro](https://adelehshafi.github.io/admetrics-ai-pro/) is another operations console. [Aurelia Atelier](https://adelehshafi.github.io/aurelia-atelier/?lang=en) is another bilingual product interface.
 
 To discuss a similar project, see [github.com/Adelehshafi](https://github.com/Adelehshafi).
+
+## License
+
+The code is available under the [MIT License](LICENSE). Fonts and media keep their own licenses.
